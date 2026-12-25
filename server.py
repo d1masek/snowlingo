@@ -39,6 +39,9 @@ class Handler(SimpleHTTPRequestHandler):
         except Exception as e:return self.reply(500,{"error":"Ошибка сервера: "+str(e)})
     def reply(self,status,obj):
         b=json.dumps(obj,ensure_ascii=False).encode();self.send_response(status);self.send_header("Content-Type","application/json; charset=utf-8");self.send_header("Content-Length",str(len(b)));self.end_headers();self.wfile.write(b)
-if __name__=="__main__":
-    print("\\n❄ Snowlingo: http://localhost:8000 — оставь окно открытым. Ctrl+C для остановки.\\n")
-    ThreadingHTTPServer(("127.0.0.1",8000),Handler).serve_forever()
+import os
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 8000))
+    print("Snowlingo server started!")
+    ThreadingHTTPServer(("0.0.0.0", port), Handler).serve_forever()
