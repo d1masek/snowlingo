@@ -1,0 +1,20 @@
+
+{
+  "name": "Snowlingo — зимний переводчик",
+  "short_name": "Snowlingo",
+  "description": "Уютный переводчик языков",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eaf7ff",
+  "theme_color": "#8ac9ec",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
